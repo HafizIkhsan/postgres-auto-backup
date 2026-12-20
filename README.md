@@ -70,3 +70,6 @@ Cuplikan kode
 Tidak ada kredensial/password yang di-hardcode di dalam repository; seluruh konfigurasi sensitif dikelola melalui .env yang dikecualikan di .gitignore.
 
 File backup terkompresi (.sql.gz) dan log eksekusi lokal tidak disimpan di version control.
+
+## Disclaimer
+Note: This repository is a personal learning and portfolio project using entirely fictional dummy data. It is intended for educational demonstration only and not directly for production use without proper security hardening.
