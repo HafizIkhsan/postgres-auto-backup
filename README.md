@@ -25,3 +25,48 @@ postgres-auto-backup/
 │   └── test_restore.sh      # Script simulasi restore ke database sementara
 ├── backups/                 # Direktori output file .sql.gz
 └── logs/                    # Direktori catatan backup.log & restore.log
+```
+
+## Prasyarat
+- Linux / WSL (Ubuntu)
+- Docker & Docker Compose
+- Bash & cron
+
+## Cara Menjalankan
+1. Konfigurasi Environment
+Salin .env.example menjadi .env dan sesuaikan kredensialnya:
+```Bash
+cp .env.example .env
+```
+2. Jalankan Database Container
+```Bash 
+docker compose up -d
+docker ps  # Pastikan status Up (healthy)
+```
+3. Beri Izin Eksekusi & Jalankan Backup Manual
+```Bash
+chmod +x scripts/backup.sh scripts/test_restore.sh
+./scripts/backup.sh
+```
+
+Cek hasil backup dan log:
+```Bash
+ls -lh backups/
+tail -n 20 logs/backup.log
+```
+4. Uji Coba Restore (Disaster Recovery Test)
+``` Bash
+./scripts/test_restore.sh
+cat logs/restore.log
+```
+5. Jadwalkan Otomatis dengan Cron
+Jalankan crontab -e dan tambahkan baris berikut (contoh berjalan setiap jam 02:00 pagi):
+``` Bash
+Cuplikan kode
+0 2 * * * cd /path/ke/postgres-auto-backup-projects && ./scripts/backup.sh >> ./logs/cron.log 2>&1
+```
+
+## Catatan Keamanan
+Tidak ada kredensial/password yang di-hardcode di dalam repository; seluruh konfigurasi sensitif dikelola melalui .env yang dikecualikan di .gitignore.
+
+File backup terkompresi (.sql.gz) dan log eksekusi lokal tidak disimpan di version control.
